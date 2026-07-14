@@ -1,37 +1,77 @@
-name: RDP
-# rdp by yamzz modifed
-on:
+name: ROP
+
 workflow_dispatch:
+
 jobs:
+
 secure-rdp:
+
 runs-on: windows-latest
+
 timeout-minutes: 3600
+
 steps:
-- name: Configure Core RDP Settings By Yamzz
-run: |
-Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name "fDenyTSConnections" -Value 0 -Force
-Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' -Name "UserAuthentication" -Value 0 -Force
-Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' -Name "SecurityLayer" -Value 0 -Force
-netsh advfirewall firewall delete rule name="RDP-Tailscale"
-netsh advfirewall firewall add rule name="RDP-Tailscale" dir=in action=allow protocol=TCP localport=3389
-Restart-Service -Name TermService -Force
-- name: Create RDP User with Secure Password
-run: |
-$username = "YamzzOfficial"
-$password = "YamzzOffical@123"
-$securePass = ConvertTo-SecureString $password -AsPlainText -Force
-New-LocalUser -Name $username -Password $securePass -AccountNeverExpires
-Add-LocalGroupMember -Group "Administrators" -Member $username
-Add-LocalGroupMember -Group "Remote Desktop Users" -Member $username
-echo "RDP_CREDS=User: $username | Password: $password" >> $env:GITHUB_ENV
-if (-not (Get-LocalUser -Name $username)) {
-exit 1
-}
-- name: Install Tailscale
-run: |
-$tsUrl = "https://pkgs.tailscale.com/stable/tailscale-setup-1.82.0-amd64.msi"
-$installerPath = "$env:TEMP\tailscale.msi"
-Invoke-WebRequest -Uri $tsUrl -OutFile $installerPath
-Start-Process msiexec.exe -ArgumentList "/i", "`"$installerPath`"", "/quiet", "/norestart" -Wait
-Remove-Item $installerPath -Force
-- name: Establish Tailscale Connection
+
+name: Configure Core RDP Settings
+
+run:
+
+Enable Remote Desktop and disable Network Leve
+
+Set-ItemProperty Path 'HKLM: \System\CurrentCont
+
+-Name "fDenyTSConnections" -
+
+Set-ItemProperty -Path 'HKLM\System\CurrentCont
+
+-Name "UserAuthentication" -V
+
+Set-ItemProperty Path 'HKLM: \System\CurrentCont
+
+-Nane "SecurityLayer" -Value
+
+#Remove any existing rule with the same name to netsh advfirewall firewall delete rule names "RDP
+
+For testing, allow any incoming connection on
+
+netsh advfirewall firewall add rule name "RDP-Ta
+
+dir in action=allow protocol=TCP localport-338
+
+#(Optional) Restart the Remote Desktop service Restart-Service -Nane TermService -Force
+
+name: Create RDP User with Secure Password
+
+run: 1
+
+Add-Type-AssemblyName Systen.Security
+
+Schar Set 0
+
+Upper [char[]](65..90) #A-Z
+
+Lower [char[]] (97..122) #a-z
+
+Number = (char[]](48..57) #0-9
+
+Special ([char[]] (33.47) [char[]] (58.6
+
+[char[]](91.96) [char[]] (123..
+
+SrawPassword = ()
+
+SrawPassword + ScharSet. Upper | Get-Random -Cou
+
+SrawPassword ScharSet.Lower Get-Random -Cou
+
+SrawPassword + ScharSet.Number | Get-Randon -Co
+
+SrawPassword ScharSet. Special | Get-Randon-C
+
+Spassword-join (SrawPassword | Sort-Object {
+
+SsecurePass ConvertTo-SecureString Spassword
+
+New-Localuser Name "User Password $securePass
+
+Add-LocalGrouplesber Group "Administrators Me
